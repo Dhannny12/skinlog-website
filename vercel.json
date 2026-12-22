@@ -1,0 +1,7 @@
+{
+  "functions": {
+    "api/skin-advice.js": {
+      "maxDuration": 30
+    }
+  }
+}

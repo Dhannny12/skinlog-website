@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#101b2b" />
+  <meta name="description" content="SKINLOG — personal skincare routine tracker dengan rekomendasi kulit, checklist, dan progres bulanan." />
+  <title>SKINLOG — Personal Skincare Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#dashboard" aria-label="SKINLOG beranda">
+        <span class="brand-mark">S<span>.</span></span>
+        <span><strong>SKINLOG</strong><small>PERSONAL SKINCARE</small></span>
+      </a>
+      <div class="sidebar-label">WORKSPACE</div>
+      <nav class="nav-list" aria-label="Navigasi utama">
+        <a class="nav-link active" href="#dashboard" data-page="dashboard"><span class="nav-icon">▦</span> Overview</a>
+        <a class="nav-link" href="#profile" data-page="profile"><span class="nav-icon">◉</span> Profil & kondisi kulit</a>
+        <a class="nav-link" href="#routine" data-page="routine"><span class="nav-icon">☼</span> Skincare routine</a>
+        <a class="nav-link" href="#tracker" data-page="tracker"><span class="nav-icon">▦</span> Monthly tracker</a>
+        <a class="nav-link" href="#progress" data-page="progress"><span class="nav-icon">↗</span> Skin progress</a>
+        <a class="nav-link" href="#ai-coach" data-page="ai-coach"><span class="nav-icon">✳</span> AI skin coach</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="mini-note"><span class="note-dot"></span><div><strong>Small steps, real progress.</strong><p>Rutinitas konsisten lebih penting daripada banyak produk.</p></div></div>
+        <button class="sidebar-action" id="exportData">⇩ &nbsp; Export data</button>
+        <button class="sidebar-action danger-text" id="resetData">↺ &nbsp; Reset data browser</button>
+        <div class="sidebar-foot">SKINLOG · PERSONAL USE<br><span>Data tersimpan di perangkat ini</span></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Buka navigasi">☰</button>
+        <div class="breadcrumb">WORKSPACE <span>/</span> <b id="breadcrumbPage">OVERVIEW</b></div>
+        <div class="topbar-right"><span class="today-label" id="topDate"></span><div class="avatar" id="avatarInitial">S</div></div>
+      </header>
+
+      <section class="page active-page" id="page-dashboard">
+        <div class="welcome-row">
+          <div><div class="eyebrow">PERSONAL SKINCARE JOURNAL</div><h1>Good day, <span id="welcomeName">there</span><span class="heading-period">.</span></h1><p class="subheading">Rawat kulit dengan rutinitas yang terarah. Satu langkah kecil setiap hari.</p></div>
+          <button class="button button-primary" data-go="profile">✳ &nbsp; Atur kondisi kulit</button>
+        </div>
+        <div class="hero-card">
+          <div class="hero-copy"><span class="hero-tag">YOUR SKIN, YOUR RHYTHM</span><h2>Consistency is<br><em>the real glow.</em></h2><p>Bangun kebiasaan skincare yang sesuai kebutuhan kulitmu, bukan sekadar mengikuti tren.</p><button class="button button-light" data-go="routine">Lihat rutinitas <span>→</span></button></div>
+          <div class="hero-art" aria-hidden="true"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="face-line">S</div><div class="art-caption">CARE<br>IN EVERY<br>DETAIL</div></div>
+        </div>
+        <div class="section-heading"><div><div class="eyebrow">AT A GLANCE</div><h2>Your skincare summary</h2></div><span class="muted-small" id="summaryMonth"></span></div>
+        <div class="stat-grid">
+          <article class="stat-card"><div class="stat-top"><span>Today's progress</span><span class="stat-icon">✓</span></div><div class="stat-number"><span id="todayPercent">0</span><small>%</small></div><div class="progress-track"><span id="todayBar" style="width:0%"></span></div><p id="todayCount">0 dari 0 checklist selesai</p></article>
+          <article class="stat-card"><div class="stat-top"><span>Monthly consistency</span><span class="stat-icon">▦</span></div><div class="stat-number"><span id="monthPercent">0</span><small>%</small></div><div class="progress-track"><span id="monthBar" style="width:0%"></span></div><p id="monthCount">Belum ada aktivitas bulan ini</p></article>
+          <article class="stat-card"><div class="stat-top"><span>Current skin focus</span><span class="stat-icon">✳</span></div><div class="focus-value" id="skinFocus">Belum diatur</div><p id="skinTypeSummary">Lengkapi profil kondisi kulitmu</p></article>
+          <article class="stat-card"><div class="stat-top"><span>Last login</span><span class="stat-icon">◷</span></div><div class="login-value" id="lastLogin">—</div><p>Waktu akses terakhir di perangkat ini</p></article>
+        </div>
+        <div class="dashboard-grid">
+          <article class="panel today-panel"><div class="panel-heading"><div><div class="eyebrow">DAILY HABIT</div><h3>Today's checklist</h3></div><span class="date-chip" id="todayChip"></span></div><div class="routine-tabs"><button class="routine-tab active" data-routine-tab="am">☼ Morning</button><button class="routine-tab" data-routine-tab="pm">☾ Night</button></div><div id="todayChecklist" class="checklist"></div><div class="panel-footer"><span id="todayFooterText">Mulai dari langkah paling sederhana.</span><a href="#routine" data-go="routine">Full routine →</a></div></article>
+          <article class="panel insight-panel"><div class="panel-heading"><div><div class="eyebrow">PERSONAL INSIGHT</div><h3>Skin focus</h3></div><span class="sparkle">✳</span></div><div class="insight-illustration">✧</div><h4 id="insightTitle">Kenali kebutuhan kulitmu</h4><p id="insightText">Isi profil kulit untuk mendapatkan rutinitas yang lebih relevan dan realistis.</p><button class="text-button" data-go="profile">Lengkapi profil <span>→</span></button><div class="insight-divider"></div><div class="next-action"><span class="next-icon">◎</span><div><strong>Next best step</strong><p id="nextBestStep">Mulai dengan cleanser, moisturizer, dan sunscreen.</p></div></div></article>
+        </div>
+        <div class="bottom-callout"><div><span class="callout-icon">✦</span><div><strong>Remember: skin care is a routine, not a race.</strong><p>Jangan menambah banyak bahan aktif sekaligus. Beri waktu kulit untuk beradaptasi.</p></div></div><a href="#ai-coach" data-go="ai-coach">Tanya AI Coach →</a></div>
+      </section>
+
+      <section class="page" id="page-profile">
+        <div class="page-intro"><div class="eyebrow">YOUR PERSONAL SPACE</div><h1>Profile & <span>skin identity.</span></h1><p>Isi informasi dasar dan kondisi kulit. Rekomendasi akan menyesuaikan jawabanmu.</p></div>
+        <form id="profileForm" class="profile-layout">
+          <div class="form-column">
+            <article class="panel form-panel"><div class="panel-heading"><div><div class="eyebrow">01 / PERSONAL DATA</div><h3>Personal information</h3></div><span class="panel-number">01</span></div>
+              <div class="field-grid"><label class="field full-field">Nama lengkap<input id="fullName" type="text" placeholder="Masukkan nama lengkap" maxlength="80" /></label><label class="field">Tanggal lahir<input id="birthDate" type="date" /></label><label class="field">Pronouns / sapaan<select id="pronouns"><option value="">Pilih (opsional)</option><option>Dia</option><option>Beliau</option><option>They / them</option></select></label></div>
+              <div class="profile-meta"><div><span class="meta-icon">◷</span><span><small>Waktu login sesi ini</small><strong id="sessionLogin">—</strong></span></div><div><span class="meta-icon">▣</span><span><small>Profil terakhir diperbarui</small><strong id="profileUpdated">Belum pernah</strong></span></div></div>
+            </article>
+            <article class="panel form-panel"><div class="panel-heading"><div><div class="eyebrow">02 / SKIN PROFILE</div><h3>Kenali kondisi kulitmu</h3></div><span class="panel-number">02</span></div>
+              <div class="field-grid"><label class="field">Jenis kulit<select id="skinType"><option value="">Pilih jenis kulit</option><option value="Berminyak">Berminyak</option><option value="Kering">Kering</option><option value="Kombinasi">Kombinasi</option><option value="Normal">Normal</option><option value="Belum yakin">Belum yakin</option></select></label><label class="field">Tingkat sensitivitas<select id="sensitivity"><option value="">Pilih sensitivitas</option><option value="Tinggi">Tinggi — mudah perih/gatal/merah</option><option value="Sedang">Sedang</option><option value="Rendah">Rendah</option></select></label><label class="field">Area paling berminyak<select id="oilArea"><option value="">Pilih area</option><option value="T-zone">T-zone</option><option value="Seluruh wajah">Seluruh wajah</option><option value="Pipi">Pipi</option><option value="Tidak ada">Tidak ada</option></select></label><label class="field">Jenis jerawat<select id="acneType"><option value="">Pilih (opsional)</option><option value="Komedo">Komedo hitam/putih</option><option value="Papula/pustula">Jerawat merah/bernanah</option><option value="Nodul/kistik">Jerawat besar, dalam, nyeri</option><option value="Campuran">Campuran</option><option value="Tidak ada">Tidak ada jerawat</option></select></label></div>
+              <div class="field field-space"><span class="field-title">Apa yang sedang kamu alami? <small>(boleh pilih lebih dari satu)</small></span><div class="choice-grid" id="concernChoices"><label class="choice"><input type="checkbox" value="Jerawat"><span>Jerawat</span></label><label class="choice"><input type="checkbox" value="Komedo"><span>Komedo</span></label><label class="choice"><input type="checkbox" value="Beruntusan"><span>Beruntusan</span></label><label class="choice"><input type="checkbox" value="Kusam"><span>Kusam</span></label><label class="choice"><input type="checkbox" value="Bekas jerawat kehitaman"><span>Bekas jerawat hitam</span></label><label class="choice"><input type="checkbox" value="Kemerahan"><span>Kemerahan</span></label><label class="choice"><input type="checkbox" value="Kulit terasa kering"><span>Kering / ketarik</span></label><label class="choice"><input type="checkbox" value="Tekstur tidak merata"><span>Tekstur tidak merata</span></label></div></div>
+              <div class="field-grid field-space"><label class="field">Target utama<textarea id="skinGoal" rows="3" placeholder="Contoh: mengurangi jerawat dan memudarkan bekas kehitaman"></textarea></label><label class="field">Produk yang sedang dipakai<textarea id="currentProducts" rows="3" placeholder="Contoh: gentle cleanser, moisturizer, sunscreen"></textarea></label></div>
+              <div class="field field-space"><label class="field">Catatan penting / riwayat reaksi produk<textarea id="skinNotes" rows="2" placeholder="Contoh: pernah perih saat memakai exfoliating toner"></textarea></label></div>
+            </article>
+          </div>
+          <aside class="profile-side"><div class="panel side-tip"><div class="tip-symbol">✳</div><div class="eyebrow">WHY THIS MATTERS</div><h3>Better input,<br>better routine.</h3><p>Rekomendasi skincare dibuat dari jenis kulit, sensitivitas, dan masalah utama yang kamu pilih.</p><ul><li>Mulai dari basic skincare.</li><li>Tambahkan satu bahan aktif secara bertahap.</li><li>Evaluasi respons kulit sebelum meningkatkan frekuensi.</li></ul></div><div class="privacy-note"><span>♧</span><div><strong>Private by default</strong><p>Data profil disimpan lokal di browser. Jangan masukkan informasi yang tidak perlu.</p></div></div><button class="button button-primary full-button" type="submit">Simpan & buat rutinitas <span>→</span></button><p class="form-feedback" id="profileFeedback" role="status"></p></aside>
+        </form>
+      </section>
+
+      <section class="page" id="page-routine">
+        <div class="page-intro split-intro"><div><div class="eyebrow">YOUR DAILY SYSTEM</div><h1>Skincare <span>routine.</span></h1><p>Rangkaian sederhana yang disesuaikan dengan profil kulitmu.</p></div><button class="button button-outline" id="regeneratePlan">↻ &nbsp; Perbarui rekomendasi</button></div>
+        <div class="routine-summary" id="routineSummary"><div class="routine-summary-icon">✳</div><div><strong>Basic first, then targeted care.</strong><p>Lengkapi profil kulit untuk membuat rekomendasi personal.</p></div><span class="summary-status">START HERE</span></div>
+        <div class="routine-columns"><article class="panel routine-panel"><div class="routine-panel-head morning-head"><div><span class="time-symbol">☼</span><div><small>EVERY MORNING</small><h3>Morning routine</h3></div></div><span class="routine-count" id="amCount">0 steps</span></div><div id="amRoutine" class="routine-steps"></div></article><article class="panel routine-panel"><div class="routine-panel-head night-head"><div><span class="time-symbol">☾</span><div><small>EVERY NIGHT</small><h3>Night routine</h3></div></div><span class="routine-count" id="pmCount">0 steps</span></div><div id="pmRoutine" class="routine-steps"></div></article></div>
+        <article class="panel weekly-panel"><div class="panel-heading"><div><div class="eyebrow">WEEKLY CARE PLAN</div><h3>Your weekly rhythm</h3><p class="panel-subtitle">Jadwal bahan aktif dan perawatan tambahan. Hari lain difokuskan untuk pemulihan skin barrier.</p></div><span class="weekly-icon">▦</span></div><div class="weekly-grid" id="weeklyGrid"></div></article>
+        <article class="panel product-guide"><div class="panel-heading"><div><div class="eyebrow">PRODUCT CHECKLIST</div><h3>What your skin actually needs</h3></div><span class="muted-small">Panduan memilih produk</span></div><div id="productNeeds" class="needs-grid"></div><div id="routineSafety" class="safety-footnote">Catatan: rekomendasi ini bersifat edukasi umum, bukan diagnosis. Lakukan patch test, ikuti petunjuk label, dan konsultasikan ke dokter kulit bila jerawat berat/nyeri, iritasi menetap, atau ada keluhan yang memburuk.</div></article>
+      </section>
+
+      <section class="page" id="page-tracker">
+        <div class="page-intro"><div class="eyebrow">SHOW UP FOR YOUR SKIN</div><h1>Monthly <span>tracker.</span></h1><p>Centang rutinitas setiap hari dan lihat konsistensimu sepanjang bulan.</p></div>
+        <article class="panel calendar-panel"><div class="calendar-top"><div><div class="eyebrow">MONTHLY OVERVIEW</div><h3 id="calendarTitle">—</h3></div><div class="calendar-actions"><button class="icon-button" id="prevMonth" aria-label="Bulan sebelumnya">‹</button><button class="icon-button" id="nextMonth" aria-label="Bulan berikutnya">›</button></div></div><div class="calendar-legend"><span><i class="legend-dot completed-dot"></i> Target tercapai</span><span><i class="legend-dot partial-dot"></i> Sebagian selesai</span><span><i class="legend-dot empty-dot"></i> Belum ada catatan</span></div><div class="calendar-weekdays"><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span><span>Min</span></div><div class="calendar-days" id="calendarDays"></div><div class="calendar-detail" id="calendarDetail"><span class="detail-date">Pilih tanggal</span><p>Pilih tanggal di kalender untuk melihat checklist hari tersebut.</p></div></article>
+        <div class="tracker-stats"><article class="panel tracker-stat"><span class="stat-icon">✓</span><small>COMPLETE DAYS</small><strong id="completeDays">0</strong><p>Hari dengan seluruh rutinitas selesai</p></article><article class="panel tracker-stat"><span class="stat-icon">◷</span><small>CHECKLIST DONE</small><strong id="completedTasks">0</strong><p>Total langkah yang telah dicentang</p></article><article class="panel tracker-stat"><span class="stat-icon">↗</span><small>BEST STREAK</small><strong id="bestStreak">0 <small>days</small></strong><p>Konsistensi terpanjang</p></article></div>
+      </section>
+
+      <section class="page" id="page-progress">
+        <div class="page-intro"><div class="eyebrow">OBSERVE, DON'T OVERTHINK</div><h1>Skin <span>progress.</span></h1><p>Catat perubahan kulit agar kamu bisa mengevaluasi rutinitas secara berkala.</p></div>
+        <div class="progress-layout"><article class="panel progress-form-panel"><div class="panel-heading"><div><div class="eyebrow">NEW CHECK-IN</div><h3>How is your skin today?</h3></div><span class="panel-number">✎</span></div><form id="progressForm"><label class="field">Tanggal check-in<input type="date" id="progressDate" required /></label><div class="rating-fields"><label class="field">Jerawat <output id="acneOutput">5/10</output><input type="range" min="0" max="10" value="5" id="acneScore" /></label><label class="field">Minyak <output id="oilOutput">5/10</output><input type="range" min="0" max="10" value="5" id="oilScore" /></label><label class="field">Kusam <output id="dullOutput">5/10</output><input type="range" min="0" max="10" value="5" id="dullScore" /></label><label class="field">Sensitivitas <output id="sensitiveOutput">5/10</output><input type="range" min="0" max="10" value="5" id="sensitiveScore" /></label></div><label class="field">Catatan perkembangan<textarea id="progressNote" rows="3" placeholder="Contoh: jerawat lebih tenang, tetapi area pipi masih kering"></textarea></label><button class="button button-primary full-button" type="submit">Simpan skin check-in →</button><p class="form-feedback" id="progressFeedback" role="status"></p></form></article><article class="panel progress-history-panel"><div class="panel-heading"><div><div class="eyebrow">YOUR JOURNAL</div><h3>Recent check-ins</h3></div><span class="muted-small" id="checkinCount">0 entries</span></div><div id="progressHistory" class="progress-history"><div class="empty-state"><span>✳</span><strong>No check-ins yet</strong><p>Catat kondisi kulit untuk mulai melihat perubahannya.</p></div></div></article></div>
+        <div class="progress-disclaimer">Gunakan skala yang sama setiap kali mencatat. Nilai 0 berarti tidak ada masalah, sedangkan 10 berarti sangat mengganggu. Foto progres, bila digunakan, sebaiknya diambil dengan pencahayaan dan posisi yang serupa.</div>
+      </section>
+
+      <section class="page" id="page-ai-coach">
+        <div class="page-intro"><div class="eyebrow">YOUR PERSONAL SKIN ASSISTANT</div><h1>AI skin <span>coach.</span></h1><p>Tanyakan urutan penggunaan, fungsi bahan aktif, atau cara menyesuaikan rutinitas.</p></div>
+        <div class="ai-layout"><article class="panel ai-chat-panel"><div class="ai-header"><div class="ai-avatar">✳</div><div><strong>SKINLOG AI</strong><small><span class="online-dot"></span> <span id="aiStatus">Mode rekomendasi lokal</span></small></div><span class="ai-powered">AI ASSISTANT</span></div><div class="chat-messages" id="chatMessages"><div class="chat-message assistant-message"><span class="message-avatar">✳</span><div><p>Halo! Aku bisa membantu memahami kebutuhan kulit dan menyusun langkah skincare yang lebih terarah. Mulai dengan mengisi profil kulitmu, lalu tanyakan apa pun tentang rutinitasmu.</p><small>SKINLOG AI · PERSONAL GUIDE</small></div></div></div><div class="suggested-prompts"><button data-prompt="Tolong jelaskan urutan skincare pagi dan malam saya.">Urutan skincare saya</button><button data-prompt="Bahan aktif apa yang sebaiknya saya prioritaskan dan apa yang perlu dihindari?">Bahan aktif yang cocok</button><button data-prompt="Bagaimana cara memulai skincare untuk kulit sensitif?">Kulit sensitif</button></div><form id="chatForm" class="chat-input-row"><input id="chatInput" type="text" placeholder="Tulis pertanyaan tentang kulitmu..." maxlength="1200" autocomplete="off"/><button type="submit" aria-label="Kirim pesan">↑</button></form><div class="chat-footnote">Jangan bagikan data pribadi sensitif. AI dapat keliru dan tidak menggantikan konsultasi dokter kulit.</div></article><aside class="ai-side"><div class="panel coach-context"><div class="eyebrow">YOUR CURRENT PROFILE</div><h3>Skin context</h3><div id="aiProfileSummary"><p>Profil kulit belum diisi. Isi profil agar saran lebih relevan.</p></div><button class="text-button" data-go="profile">Edit skin profile →</button></div><div class="ai-safety"><span>♡</span><div><strong>Skin first, always.</strong><p>Hentikan produk yang menimbulkan reaksi berat. Untuk jerawat nodul/kistik atau nyeri, utamakan evaluasi dokter kulit.</p></div></div></aside></div>
+      </section>
+
+      <footer class="app-footer"><span>© <span id="yearNow"></span> SKINLOG</span><span>Built for consistency · Not a medical diagnosis</span><span id="storageStatus">LOCAL STORAGE ENABLED</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

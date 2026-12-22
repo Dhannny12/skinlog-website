@@ -1,0 +1,24 @@
+SKINLOG — WEBSITE ONLINE
+
+Ini adalah website biasa yang dibuka melalui browser. Tidak perlu di-install
+sebagai aplikasi dan pengunjung tidak perlu menjalankan server di komputer.
+
+CARA MENERBITKAN WEBSITE KE INTERNET (VERCEL)
+1. Buat akun gratis di https://vercel.com/signup
+2. Unggah folder project ini ke repository GitHub milikmu.
+3. Di Vercel pilih Add New > Project, lalu import repository GitHub tersebut.
+4. Biarkan Framework Preset = Other dan Root Directory = ./
+5. Tekan Deploy. Vercel akan memberikan alamat website berakhiran vercel.app.
+6. Untuk AI ChatGPT, buka Project > Settings > Environment Variables.
+   Tambahkan OPENAI_API_KEY dengan API key OpenAI Platform milikmu.
+   Tambahkan OPENAI_MODEL dengan nilai gpt-6.2-sol (atau model API yang tersedia
+   di akunmu). Lalu redeploy project.
+
+SETELAH ONLINE
+- Website dibuka lewat URL Vercel di Chrome/Safari/Firefox.
+- Tidak perlu install aplikasi atau menjalankan file .bat.
+- Profil, checklist, dan catatan disimpan di browser/perangkat yang digunakan.
+- Data browser tidak otomatis sinkron ke perangkat lain.
+- AI memerlukan OpenAI API key dan tagihan API tersendiri.
+
+PANDUAN RINCI ADA DI README.md.
